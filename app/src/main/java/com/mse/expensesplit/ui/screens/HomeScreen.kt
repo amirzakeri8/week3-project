@@ -1,6 +1,6 @@
 package com.mse.expensesplit.ui.screens
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,6 +39,7 @@ import com.mse.expensesplit.ui.components.SecondaryButton
 import com.mse.expensesplit.ui.components.TextInput
 import com.mse.expensesplit.ui.theme.Dimens
 import com.mse.expensesplit.ui.theme.ExpenseSplitTheme
+import com.mse.expensesplit.ui.theme.SurfaceDark
 
 /**
  * Home screen: list of groups. A group is a trip, flat-share, or any
@@ -136,20 +137,32 @@ private fun CreateGroupDialog(
     onDismiss: () -> Unit
 ) {
     var name by rememberSaveable { mutableStateOf("") }
+    val isDarkSurface = MaterialTheme.colorScheme.surface == SurfaceDark
+    val containerColor = if (isDarkSurface) {
+        MaterialTheme.colorScheme.surfaceVariant
+    } else {
+        MaterialTheme.colorScheme.surface
+    }
+    val border = if (isDarkSurface) {
+        BorderStroke(Dimens.spacingXs / 4, MaterialTheme.colorScheme.outline)
+    } else {
+        null
+    }
 
     Dialog(
         onDismissRequest = onDismiss,
         properties = androidx.compose.ui.window.DialogProperties(
             dismissOnBackPress = true,
-            dismissOnClickOutside = true
+            dismissOnClickOutside = true,
+            usePlatformDefaultWidth = false
         )
     ) {
         androidx.compose.material3.Surface(
-            modifier = Modifier
-                .fillMaxWidth(0.85f)
-                .background(MaterialTheme.colorScheme.surface, MaterialTheme.shapes.large),
+            modifier = Modifier.fillMaxWidth(0.85f),
             shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.surface
+            color = containerColor,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            border = border
         ) {
             Column(
                 modifier = Modifier.padding(Dimens.spacingLg),
